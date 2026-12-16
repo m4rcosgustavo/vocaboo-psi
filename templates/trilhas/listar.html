@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="mb-4">
+    <span class="text-uppercase fw-bold small" style="color: #7c3aed;">Cadastro Auxiliar</span>
+    <h2 class="fw-bold mb-1">Trilhas de Aprendizagem</h2>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="card-modern p-4">
+            <h5 class="fw-bold mb-3 pb-2 border-bottom">Nova Trilha</h5>
+            <form method="POST" action="{{ url_for('trilhas.criar') }}" novalidate>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Nome da Trilha *</label>
+                    <input type="text" name="nome_trilha" class="form-control" placeholder="Ex: Inglês para Redes" required>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Área Técnica *</label>
+                    <input type="text" name="area_tecnica" class="form-control" placeholder="Ex: Informática" required>
+                </div>
+                <button type="submit" class="btn btn-vocaboo w-100 justify-content-center">Cadastrar Trilha</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="card-modern overflow-hidden">
+            <div class="p-3 bg-white border-bottom fw-bold">Trilhas Ativas ({{ trilhas | length }})</div>
+            <table class="table table-modern mb-0">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Trilha</th>
+                        <th>Área Técnica</th>
+                        <th class="text-end">Materiais</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for trilha in trilhas %}
+                    <tr>
+                        <td class="text-muted">#{{ trilha.id_trilha }}</td>
+                        <td class="fw-bold">{{ trilha.nome_trilha }}</td>
+                        <td><span class="badge badge-soft-indigo">{{ trilha.area_tecnica }}</span></td>
+                        <td class="text-end"><span class="badge badge-soft-purple">{{ trilha.materiais | length }}</span></td>
+                    </tr>
+                    {% else %}
+                    <tr><td colspan="4" class="text-center text-muted py-4">Nenhuma trilha cadastrada.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

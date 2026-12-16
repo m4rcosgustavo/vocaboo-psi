@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-4">
+    <div>
+        <span class="text-uppercase fw-bold small" style="color: #7c3aed;">Painel Pedagógico</span>
+        <h2 class="fw-bold mb-1">Repositório de Inglês Instrumental</h2>
+        <p class="text-muted mb-0">Gerencie textos técnicos, glossários e exercícios por trilha de aprendizagem.</p>
+    </div>
+    <a href="{{ url_for('materiais.criar') }}" class="btn btn-vocaboo">
+        <i data-lucide="plus-circle" style="width:19px;height:19px;"></i>
+        Novo Material Didático
+    </a>
+</div>
+
+{% set total_materiais = resumo | sum(attribute='quantidade_materiais') %}
+{% set total_minutos = resumo | sum(attribute='carga_horaria') %}
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card-modern p-3 d-flex align-items-center gap-3">
+            <div class="kpi-icon badge-soft-purple"><i data-lucide="book-open"></i></div>
+            <div>
+                <div class="text-muted small fw-semibold">Materiais Cadastrados</div>
+                <div class="fs-3 fw-bold brand-font">{{ total_materiais }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card-modern p-3 d-flex align-items-center gap-3">
+            <div class="kpi-icon badge-soft-indigo"><i data-lucide="map"></i></div>
+            <div>
+                <div class="text-muted small fw-semibold">Trilhas Ativas</div>
+                <div class="fs-3 fw-bold brand-font">{{ resumo | length }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card-modern p-3 d-flex align-items-center gap-3">
+            <div class="kpi-icon badge-soft-pink"><i data-lucide="clock"></i></div>
+            <div>
+                <div class="text-muted small fw-semibold">Carga Horária Total</div>
+                <div class="fs-3 fw-bold brand-font">{{ total_minutos }} <span class="fs-6 fw-normal text-muted">min</span></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card-modern p-4 mb-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h5 class="fw-bold mb-0 d-flex align-items-center gap-2">
+            <i data-lucide="bar-chart-3" style="color:#7c3aed;width:20px;height:20px;"></i>
+            Resumo por Trilha
+        </h5>
+        <a href="{{ url_for('trilhas.listar') }}" class="text-decoration-none small fw-semibold" style="color:#7c3aed;">Gerenciar trilhas &rarr;</a>
+    </div>
+    <div class="row g-3">
+        {% for item in resumo %}
+        {% set pct = ((item.quantidade_materiais / total_materiais) * 100) | round | int if total_materiais > 0 else 0 %}
+        <div class="col-md-4">
+            <div class="p-3 rounded-3 border bg-white h-100">
+                <div class="d-flex justify-content-between align-items-start mb-1">
+                    <span class="fw-bold text-dark">{{ item.nome_trilha }}</span>
+                    <span class="badge badge-soft-indigo">{{ item.area_tecnica }}</span>
+                </div>
+                <div class="d-flex justify-content-between text-muted small mb-2">
+                    <span>{{ item.quantidade_materiais }} material(is)</span>
+                    <span>{{ item.carga_horaria }} min</span>
+                </div>
+                <div class="progress" style="height: 6px; border-radius: 99px; background: #ede9fe;">
+                    <div class="progress-bar progress-purple" style="width: {{ pct }}%;"></div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div class="card-modern p-3 mb-4">
+    <form method="GET" action="{{ url_for('materiais.listar') }}" class="row g-2 align-items-center">
+        <div class="col-md-5">
+            <input type="text" name="busca" value="{{ busca }}" class="form-control" placeholder="Pesquisar material por título...">
+        </div>
+        <div class="col-md-4">
+            <select name="trilha_id" class="form-select">
+                <option value="">Todas as trilhas</option>
+                {% for t in trilhas %}
+                <option value="{{ t.id_trilha }}" {% if filtro_trilha == t.id_trilha|string %}selected{% endif %}>
+                    {{ t.nome_trilha }} ({{ t.area_tecnica }})
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-3 d-flex gap-2">
+            <button type="submit" class="btn btn-vocaboo w-100 justify-content-center">Filtrar</button>
+            {% if busca or filtro_trilha %}
+            <a href="{{ url_for('materiais.listar') }}" class="btn btn-outline-secondary rounded-3">Limpar</a>
+            {% endif %}
+        </div>
+    </form>
+</div>
+
+<div class="card-modern overflow-hidden">
+    <div class="table-responsive">
+        <table class="table table-modern mb-0">
+            <thead>
+                <tr>
+                    <th>Conteúdo</th>
+                    <th>Trilha Vinculada</th>
+                    <th>Categoria</th>
+                    <th>Nível</th>
+                    <th>Duração</th>
+                    <th class="text-end">Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for m in materiais %}
+                <tr>
+                    <td class="fw-bold text-dark">{{ m.titulo }}</td>
+                    <td><span class="badge rounded-pill badge-soft-purple px-3 py-2">{{ m.trilha.nome_trilha }}</span></td>
+                    <td><span class="badge badge-soft-indigo px-2 py-1">{{ m.tipo_material }}</span></td>
+                    <td class="text-secondary small fw-medium">{{ m.nivel }}</td>
+                    <td><strong>{{ m.tempo_estimado }}</strong> min</td>
+                    <td class="text-end">
+                        <a href="{{ url_for('materiais.editar', id_material=m.id_material) }}" class="btn btn-sm btn-outline-primary rounded-3">Editar</a>
+                        <form method="POST" action="{{ url_for('materiais.excluir', id_material=m.id_material) }}" class="d-inline" onsubmit="return confirm('Deseja excluir este material?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger rounded-3">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6" class="text-center text-muted py-5">Nenhum material encontrado.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

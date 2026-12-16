@@ -1,0 +1,543 @@
+:root {
+    --bg-void: #07040f;
+    --bg-surface: #0f091f;
+    --bg-card: rgba(20, 13, 41, 0.72);
+    --bg-card-hover: rgba(30, 19, 61, 0.88);
+    --purple-neon: #a855f7;
+    --purple-deep: #581c87;
+    --violet-glow: #7c3aed;
+    --magenta-neon: #ec4899;
+    --cyan-spark: #38bdf8;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+    --border-neon: rgba(168, 85, 247, 0.28);
+    --border-bright: rgba(236, 72, 153, 0.5);
+}
+
+/* Fundo Espacial Dark com Malha Neon */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-void);
+    background-image:
+        radial-gradient(circle at 15% 15%, rgba(124, 58, 237, 0.22) 0%, transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(236, 72, 153, 0.16) 0%, transparent 45%),
+        radial-gradient(circle at 50% 90%, rgba(56, 189, 248, 0.12) 0%, transparent 50%),
+        linear-gradient(rgba(168, 85, 247, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(168, 85, 247, 0.04) 1px, transparent 1px);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    background-attachment: fixed;
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6, .brand-font {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #ffffff;
+}
+
+/* Ajustes Globais para Sobrescrever Classes Claras do Bootstrap no Dark Mode */
+.text-dark {
+    color: #f8fafc !important;
+}
+
+.text-muted, .text-secondary {
+    color: var(--text-muted) !important;
+}
+
+.bg-white, .bg-light {
+    background-color: rgba(15, 9, 31, 0.78) !important;
+    color: var(--text-primary) !important;
+}
+
+.border, .border-bottom, .border-top {
+    border-color: var(--border-neon) !important;
+}
+
+/* Barra de Rolagem Customizada */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-void);
+}
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--violet-glow), var(--magenta-neon));
+    border-radius: 99px;
+}
+
+/* Navbar Glass Dark com Borda Neon */
+.navbar-vocaboo {
+    background: rgba(10, 6, 24, 0.82);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border-neon);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 1px 15px rgba(168, 85, 247, 0.2);
+    padding: 0.9rem 0;
+}
+
+.navbar-brand {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 1.45rem;
+    letter-spacing: -0.5px;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    text-shadow: 0 0 18px rgba(168, 85, 247, 0.65);
+}
+
+.brand-badge {
+    background: linear-gradient(90deg, rgba(168, 85, 247, 0.25), rgba(236, 72, 153, 0.25));
+    border: 1px solid rgba(236, 72, 153, 0.5);
+    color: #f5d0fe;
+    padding: 0.22rem 0.65rem;
+    border-radius: 99px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    box-shadow: 0 0 12px rgba(236, 72, 153, 0.3);
+}
+
+.nav-pill-link {
+    color: var(--text-secondary) !important;
+    font-weight: 500;
+    padding: 0.55rem 1.1rem !important;
+    border-radius: 12px;
+    border: 1px solid transparent;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.nav-pill-link:hover, .nav-pill-link.active {
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.32), rgba(236, 72, 153, 0.2));
+    border-color: rgba(168, 85, 247, 0.55);
+    color: #ffffff !important;
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.35);
+}
+
+/* Hero Section Futurista da Landing Page */
+.hero-vocaboo {
+    background: linear-gradient(135deg, #0d0620 0%, #1e0b42 45%, #3b0764 80%, #4c0519 100%);
+    background-size: 200% 200%;
+    animation: gradientShift 9s ease infinite;
+    border-radius: 28px;
+    border: 1px solid rgba(168, 85, 247, 0.4);
+    color: #ffffff;
+    position: relative;
+    overflow: hidden;
+    box-shadow:
+        0 25px 60px rgba(0, 0, 0, 0.75),
+        inset 0 0 60px rgba(168, 85, 247, 0.18);
+}
+
+.hero-vocaboo::before {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    background: radial-gradient(circle, rgba(236, 72, 153, 0.35) 0%, transparent 70%);
+    top: -140px;
+    right: -90px;
+    border-radius: 50%;
+    filter: blur(10px);
+    animation: floatOrb 7s ease-in-out infinite;
+}
+
+.hero-vocaboo::after {
+    content: "";
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.25) 0%, transparent 70%);
+    bottom: -120px;
+    left: -80px;
+    border-radius: 50%;
+    filter: blur(10px);
+    animation: floatOrb 9s ease-in-out infinite reverse;
+}
+
+.text-gradient-purple {
+    background: linear-gradient(135deg, #c084fc 0%, #f472b6 50%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-light {
+    background: linear-gradient(90deg, #e879f9 0%, #a855f7 50%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 18px rgba(168, 85, 247, 0.45));
+}
+
+/* Mockup Flutuante 3D Glass */
+.floating-card {
+    background: rgba(13, 8, 30, 0.68);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(192, 132, 252, 0.35);
+    border-radius: 22px;
+    animation: floatCard 5s ease-in-out infinite;
+    box-shadow:
+        0 25px 50px rgba(0, 0, 0, 0.65),
+        0 0 30px rgba(168, 85, 247, 0.25);
+}
+
+/* Cards Dark Glassmorphism com Borda Neon no Hover */
+.card-modern {
+    background: var(--bg-card);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--border-neon);
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+}
+
+.card-modern:hover {
+    background: var(--bg-card-hover);
+    transform: translateY(-5px);
+    border-color: var(--border-bright);
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.65),
+        0 0 25px rgba(168, 85, 247, 0.28);
+}
+
+.kpi-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-modern:hover .kpi-icon {
+    transform: scale(1.1) rotate(-5deg);
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+}
+
+/* Botões Neon com Brilho Animado */
+.btn-vocaboo {
+    background: linear-gradient(135deg, #7c3aed 0%, #c026d3 100%);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    font-weight: 600;
+    padding: 0.68rem 1.4rem;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.4);
+    transition: all 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-vocaboo:hover {
+    background: linear-gradient(135deg, #8b5cf6 0%, #db2777 100%);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 0 28px rgba(219, 39, 119, 0.65);
+}
+
+.btn-hero-glow {
+    background: linear-gradient(135deg, #9333ea 0%, #ec4899 50%, #f43f5e 100%);
+    background-size: 200% auto;
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    font-weight: 700;
+    padding: 0.9rem 1.85rem;
+    border-radius: 14px;
+    box-shadow: 0 0 30px rgba(236, 72, 153, 0.55);
+    transition: all 0.35s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-hero-glow:hover {
+    background-position: right center;
+    color: #ffffff;
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 0 40px rgba(168, 85, 247, 0.8);
+}
+
+.btn-light {
+    background: rgba(255, 255, 255, 0.08) !important;
+    color: #f8fafc !important;
+    border-color: var(--border-neon) !important;
+}
+
+.btn-light:hover {
+    background: rgba(255, 255, 255, 0.16) !important;
+}
+
+/* Tabelas Dark Futuristas */
+.table-modern {
+    color: var(--text-primary);
+    --bs-table-bg: transparent;
+    --bs-table-color: #f8fafc;
+}
+
+.table-modern thead th {
+    background: rgba(88, 28, 135, 0.35);
+    color: #e9d5ff;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.9px;
+    font-weight: 700;
+    border-bottom: 1px solid var(--border-neon);
+    padding: 1rem;
+}
+
+.table-modern tbody td {
+    padding: 1.05rem 1rem;
+    vertical-align: middle;
+    border-bottom: 1px solid rgba(168, 85, 247, 0.12);
+    color: var(--text-secondary);
+}
+
+.table-modern tbody tr {
+    transition: all 0.2s ease;
+}
+
+.table-modern tbody tr:hover {
+    background: rgba(168, 85, 247, 0.12);
+}
+
+/* Badges Neon Translúcidas */
+.badge-soft-purple {
+    background: rgba(168, 85, 247, 0.2);
+    color: #e9d5ff;
+    border: 1px solid rgba(168, 85, 247, 0.4);
+    font-weight: 600;
+}
+
+.badge-soft-indigo {
+    background: rgba(99, 102, 241, 0.2);
+    color: #c7d2fe;
+    border: 1px solid rgba(99, 102, 241, 0.4);
+    font-weight: 600;
+}
+
+.badge-soft-pink {
+    background: rgba(236, 72, 153, 0.2);
+    color: #fbcfe8;
+    border: 1px solid rgba(236, 72, 153, 0.4);
+    font-weight: 600;
+}
+
+.badge-soft-amber {
+    background: rgba(245, 158, 11, 0.2);
+    color: #fde68a;
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    font-weight: 600;
+}
+
+/* Barra de Progresso Neon */
+.progress {
+    background: rgba(168, 85, 247, 0.15) !important;
+    overflow: hidden;
+}
+
+.progress-purple {
+    background: linear-gradient(90deg, #7c3aed 0%, #ec4899 60%, #38bdf8 100%);
+    box-shadow: 0 0 12px rgba(236, 72, 153, 0.7);
+}
+
+/* Inputs e Selects Dark */
+.form-label {
+    color: #e2e8f0;
+}
+
+.form-control, .form-select {
+    background-color: rgba(10, 6, 24, 0.85) !important;
+    color: #ffffff !important;
+    border-radius: 12px;
+    border: 1px solid rgba(168, 85, 247, 0.35);
+    padding: 0.68rem 1rem;
+    font-size: 0.95rem;
+    transition: all 0.25s ease;
+}
+
+.form-control::placeholder {
+    color: #64748b;
+}
+
+.form-control:focus, .form-select:focus {
+    background-color: rgba(17, 10, 38, 0.95) !important;
+    border-color: #ec4899;
+    box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.2), 0 0 20px rgba(168, 85, 247, 0.3);
+}
+
+.form-select option {
+    background-color: #0f091f;
+    color: #ffffff;
+}
+
+/* Alertas Flash Dark Glass */
+.alert-success {
+    background: rgba(16, 185, 129, 0.16);
+    border: 1px solid rgba(16, 185, 129, 0.45) !important;
+    color: #a7f3d0;
+}
+
+.alert-danger {
+    background: rgba(244, 63, 94, 0.16);
+    border: 1px solid rgba(244, 63, 94, 0.45) !important;
+    color: #fecdd3;
+}
+
+.alert-info {
+    background: rgba(56, 189, 248, 0.16);
+    border: 1px solid rgba(56, 189, 248, 0.45) !important;
+    color: #bae6fd;
+}
+
+.btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* Animações */
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+@keyframes floatOrb {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    50% { transform: translate(25px, -25px) scale(1.12); }
+}
+
+@keyframes floatCard {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-up {
+    animation: fadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.3s; }
+
+/* === EXTRAS DA LANDING PAGE COMPLETA === */
+html {
+    scroll-behavior: smooth;
+}
+
+.section-spacing {
+    padding: 4.5rem 0;
+}
+
+.section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    background: rgba(168, 85, 247, 0.16);
+    border: 1px solid rgba(168, 85, 247, 0.38);
+    color: #e9d5ff;
+    padding: 0.35rem 0.9rem;
+    border-radius: 99px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    margin-bottom: 0.85rem;
+}
+
+/* Etapas - Como Funciona */
+.step-number {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #7c3aed, #ec4899);
+    color: #fff;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 20px rgba(236, 72, 153, 0.5);
+    margin-bottom: 1rem;
+}
+
+/* Planos / Modalidades */
+.plan-featured {
+    border: 2px solid #ec4899 !important;
+    box-shadow: 0 0 35px rgba(236, 72, 153, 0.28) !important;
+    position: relative;
+}
+
+/* Accordion FAQ Dark */
+.accordion-dark .accordion-item {
+    background: rgba(20, 13, 41, 0.78);
+    border: 1px solid rgba(168, 85, 247, 0.28);
+    border-radius: 14px !important;
+    margin-bottom: 0.85rem;
+    overflow: hidden;
+}
+
+.accordion-dark .accordion-button {
+    background: transparent;
+    color: #ffffff;
+    font-weight: 600;
+    padding: 1.15rem 1.35rem;
+    box-shadow: none;
+}
+
+.accordion-dark .accordion-button:not(.collapsed) {
+    background: rgba(124, 58, 237, 0.22);
+    color: #f5d0fe;
+}
+
+.accordion-dark .accordion-button::after {
+    filter: invert(1);
+}
+
+.accordion-dark .accordion-body {
+    color: #cbd5e1;
+    border-top: 1px solid rgba(168, 85, 247, 0.18);
+}
+
+/* Galeria / Mockup Tabs */
+.screen-preview {
+    background: #090514;
+    border: 1px solid rgba(168, 85, 247, 0.35);
+    border-radius: 16px;
+    padding: 1.25rem;
+}
+
+/* Footer Completo */
+.footer-vocaboo {
+    background: rgba(8, 5, 18, 0.95);
+    border-top: 1px solid rgba(168, 85, 247, 0.25);
+    margin-top: auto;
+}
+
+.footer-link {
+    color: #94a3b8;
+    text-decoration: none;
+    transition: color 0.2s;
+    font-size: 0.9rem;
+}
+
+.footer-link:hover {
+    color: #e879f9;
+}

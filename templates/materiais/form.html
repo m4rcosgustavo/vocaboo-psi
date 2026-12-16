@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <div class="card-modern p-4 p-md-5">
+            <h4 class="fw-bold mb-4 pb-3 border-bottom">{{ acao }} Material Didático</h4>
+            <form method="POST" novalidate>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Trilha de Aprendizagem *</label>
+                    <select name="id_trilha" class="form-select" required>
+                        <option value="">Selecione uma trilha...</option>
+                        {% for t in trilhas %}
+                        <option value="{{ t.id_trilha }}" {% if dados.id_trilha|string == t.id_trilha|string %}selected{% endif %}>
+                            {{ t.nome_trilha }} ({{ t.area_tecnica }})
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Título do Material *</label>
+                    <input type="text" name="titulo" value="{{ dados.titulo or '' }}" class="form-control" required>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Tipo *</label>
+                        <select name="tipo_material" class="form-select" required>
+                            {% for tipo in ['Texto Técnico', 'Glossário', 'Exercício'] %}
+                            <option value="{{ tipo }}" {% if dados.tipo_material == tipo %}selected{% endif %}>{{ tipo }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Nível *</label>
+                        <select name="nivel" class="form-select" required>
+                            {% for niv in ['Básico', 'Intermediário', 'Técnico'] %}
+                            <option value="{{ niv }}" {% if dados.nivel == niv %}selected{% endif %}>{{ niv }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <label class="form-label fw-semibold">Tempo (min) *</label>
+                        <input type="text" name="tempo_estimado" value="{{ dados.tempo_estimado or '' }}" class="form-control" placeholder="Ex: 15" required>
+                    </div>
+                </div>
+
+                <div class="d-flex justify-content-end gap-2 pt-3 border-top">
+                    <a href="{{ url_for('materiais.listar') }}" class="btn btn-light border px-4 rounded-3">Cancelar</a>
+                    <button type="submit" class="btn btn-vocaboo px-4">Salvar Material</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

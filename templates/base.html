@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- SEO (Requisito 13) -->
+    <meta name="description" content="Vocaboo: Plataforma web de Inglês Instrumental (ESP) desenvolvida no IFRN Câmpus Caicó para estudantes do ensino médio e técnico.">
+    <meta name="keywords" content="Vocaboo, Inglês Instrumental, ESP, IFRN Caicó, Leitura Técnica, Educação Profissional">
+    <meta name="author" content="Heloisa Pereira, Jullyane Sandra, Marcos Gustavo, Maria Luiza">
+    <title>{% block title %}Vocaboo | Plataforma de Inglês Instrumental (ESP){% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <!-- 1. HEADER (CABEÇALHO COMPLETO) -->
+    <header class="navbar navbar-expand-lg navbar-dark navbar-vocaboo sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="{{ url_for('index') }}">
+                <i data-lucide="sparkles" class="text-warning"></i>
+                <span>Vocaboo</span>
+                <span class="brand-badge">ESP • IFRN</span>
+            </a>
+
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-label="Abrir menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav mx-auto gap-1 my-2 my-lg-0">
+                    <li class="nav-item"><a class="nav-link nav-pill-link" href="{{ url_for('index') }}#sobre">Sobre Nós</a></li>
+                    <li class="nav-item"><a class="nav-link nav-pill-link" href="{{ url_for('index') }}#funcionalidades">Funcionalidades</a></li>
+                    <li class="nav-item"><a class="nav-link nav-pill-link" href="{{ url_for('index') }}#como-funciona">Como Funciona</a></li>
+                    <li class="nav-item"><a class="nav-link nav-pill-link" href="{{ url_for('index') }}#demonstracao">Demonstração</a></li>
+                    <li class="nav-item"><a class="nav-link nav-pill-link" href="{{ url_for('index') }}#faq">FAQ</a></li>
+                </ul>
+
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{{ url_for('trilhas.listar') }}" class="btn btn-outline-light btn-sm rounded-3 px-3 d-flex align-items-center gap-1">
+                        <i data-lucide="compass" style="width:16px;height:16px;"></i> Trilhas
+                    </a>
+                    <a href="{{ url_for('materiais.listar') }}" class="btn btn-vocaboo btn-sm px-3">
+                        <i data-lucide="layout-dashboard" style="width:16px;height:16px;"></i> Acessar Sistema
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- MENSAGENS DE VALIDAÇÃO / FEEDBACK -->
+    <div class="container mt-3">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} border-0 shadow-sm rounded-4 d-flex align-items-center justify-content-between fade show" role="alert">
+                        <div class="d-flex align-items-center gap-2 fw-medium">
+                            <i data-lucide="{% if category == 'danger' %}alert-circle{% elif category == 'success' %}check-circle-2{% else %}info{% endif %}"></i>
+                            <span>{{ message }}</span>
+                        </div>
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main class="{% block main_class %}container my-4 flex-grow-1 animate-fade-up{% endblock %}">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- 12. FOOTER (RODAPÉ COMPLETO) -->
+    <footer class="footer-vocaboo pt-5 pb-4 mt-5">
+        <div class="container">
+            <div class="row g-4 pb-4 border-bottom">
+                <div class="col-lg-4">
+                    <div class="d-flex align-items-center gap-2 mb-3">
+                        <i data-lucide="sparkles" class="text-warning"></i>
+                        <span class="fs-4 fw-bold brand-font text-white">Vocaboo</span>
+                        <span class="brand-badge">ESP</span>
+                    </div>
+                    <p class="text-muted small mb-3">
+                        Plataforma web de Inglês Instrumental voltada para estudantes do Ensino Médio e Educação Profissional. Projeto Integrador desenvolvido no <strong>IFRN – Câmpus Caicó</strong>.
+                    </p>
+                    <div class="d-flex gap-2">
+                        <a href="https://github.com/m4rcosgustavo/vocaboo-psi" target="_blank" class="btn btn-sm btn-outline-light rounded-circle p-2" aria-label="GitHub">
+                            <i data-lucide="github" style="width:16px;height:16px;"></i>
+                        </a>
+                        <a href="#contato-cta" class="btn btn-sm btn-outline-light rounded-circle p-2" aria-label="E-mail">
+                            <i data-lucide="mail" style="width:16px;height:16px;"></i>
+                        </a>
+                        <a href="#demonstracao" class="btn btn-sm btn-outline-light rounded-circle p-2" aria-label="Plataforma">
+                            <i data-lucide="globe" style="width:16px;height:16px;"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="col-6 col-lg-2">
+                    <h6 class="fw-bold text-white mb-3">Navegação</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2">
+                        <li><a href="{{ url_for('index') }}" class="footer-link">Início</a></li>
+                        <li><a href="{{ url_for('index') }}#sobre" class="footer-link">Sobre Nós</a></li>
+                        <li><a href="{{ url_for('index') }}#funcionalidades" class="footer-link">Funcionalidades</a></li>
+                        <li><a href="{{ url_for('index') }}#como-funciona" class="footer-link">Como Funciona</a></li>
+                        <li><a href="{{ url_for('index') }}#faq" class="footer-link">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-6 col-lg-3">
+                    <h6 class="fw-bold text-white mb-3">Sistema PSI</h6>
+                    <ul class="list-unstyled d-flex flex-column gap-2">
+                        <li><a href="{{ url_for('materiais.listar') }}" class="footer-link">Gerenciar Materiais (CRUD)</a></li>
+                        <li><a href="{{ url_for('materiais.criar') }}" class="footer-link">Cadastrar Novo Material</a></li>
+                        <li><a href="{{ url_for('trilhas.listar') }}" class="footer-link">Trilhas de Aprendizagem</a></li>
+                        <li><a href="https://github.com/m4rcosgustavo/vocaboo-psi" target="_blank" class="footer-link">Repositório GitHub</a></li>
+                    </ul>
+                </div>
+
+                <div class="col-lg-3">
+                    <h6 class="fw-bold text-white mb-3">Contato & Institucional</h6>
+                    <ul class="list-unstyled text-muted small d-flex flex-column gap-2">
+                        <li><i data-lucide="map-pin" style="width:14px;height:14px;" class="me-1 text-info"></i> IFRN – Câmpus Caicó/RN</li>
+                        <li><i data-lucide="mail" style="width:14px;height:14px;" class="me-1 text-info"></i> contato@vocaboo.ifrn.edu.br</li>
+                        <li><i data-lucide="users" style="width:14px;height:14px;" class="me-1 text-info"></i> Heloisa, Jullyane, Marcos e Mª Luiza</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center pt-3 text-muted small gap-2">
+                <div>&copy; 2026 <strong>Vocaboo</strong>. Todos os direitos reservados.</div>
+                <div class="d-flex gap-3">
+                    <a href="#faq" class="footer-link">Política de Privacidade</a>
+                    <span>•</span>
+                    <a href="#faq" class="footer-link">Termos de Uso</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
