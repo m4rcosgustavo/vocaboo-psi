@@ -18,7 +18,18 @@ Aplicação web desenvolvida para as disciplinas de **Programação de Sistemas 
 
 ---
 
-## 2. Estrutura do Repositório
+## 2. Declaração de Uso de Inteligência Artificial
+
+Em conformidade com as diretrizes da disciplina, informamos que ferramentas de Inteligência Artificial foram utilizadas exclusivamente como apoio pontual nas seguintes etapas:
+* **Estilização (CSS):** Auxílio na criação e refinamento das regras de estilo e responsividade em `static/css/style.css`.
+* **Revisão Textual:** Correção ortográfica e gramatical na redação do Dossiê Técnico (`docs/dossie_tecnico_parte1.md`).
+* **Formatação de Código:** Ajuste e correção de erros de indentação nos arquivos de código-fonte.
+
+Toda a lógica de negócio, modelagem relacional, estrutura de rotas e testes foi compreendida, validada e adaptada pela equipe.
+
+---
+
+## 3. Estrutura do Repositório
 
 ```text
 vocaboo-psi/
@@ -26,7 +37,7 @@ vocaboo-psi/
 ├── models.py                     # Modelos relacionais Trilha (1) e Material (N) via SQLAlchemy
 ├── seed.py                       # Script de inicialização e população do banco com dados fictícios
 ├── requirements.txt              # Dependências do projeto (Flask e Flask-SQLAlchemy)
-├── README.md                     # Guia de instalação, execução e identificação da equipe
+├── README.md                     # Guia de instalação, execução, equipe e declaração de uso de IA
 ├── docs/
 │   └── dossie_tecnico_parte1.md  # Dossiê Técnico completo da Parte 1 e registros de testes
 ├── services/
@@ -49,7 +60,7 @@ vocaboo-psi/
 
 ---
 
-## 3. Instalação, Criação/População do Banco e Execução
+## 4. Instalação, Criação/População do Banco e Execução
 
 ### Pré-requisitos
 * **Python 3.10+** instalado
